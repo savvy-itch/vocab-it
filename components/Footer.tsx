@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { HiOutlineExternalLink } from "react-icons/hi";
+import packageJson from '../package.json';
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
     >
       <div className="w-11/12 flex-col mobile:flex-row sm:w-4/5 mx-auto flex gap-3 justify-between">
         <div>
-          <p className="text-xl text-center mobile:text-left">Vocab-It</p>
+          <p className="text-xl text-center mobile:text-left">Vocab-It <span className="text-sm">v{packageJson.version}</span></p>
           <p className="text-center mobile:text-left">A web app for learning languages</p>
           <p className="text-center mobile:text-left text-sm mt-2">Developed by Michael Savych</p>
         </div>

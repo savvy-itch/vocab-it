@@ -21,6 +21,7 @@ import { useVocabStore } from '@/lib/vocabStore';
 import { useWordStore } from '@/lib/wordStore';
 import { FaShuffle } from "react-icons/fa6";
 import { MdOutlineTranslate } from "react-icons/md";
+import { calcCorrectnessPercentage } from '@/lib/utils';
 
 const Vocabulary: NextPageWithLayout = () => {
   const router = useRouter();
@@ -54,7 +55,7 @@ const Vocabulary: NextPageWithLayout = () => {
     if (currWords.length === 0) {
       return 0;
     }
-    const totalRate: number = currWords.reduce((acc, val) => acc + val.progress, 0);
+    const totalRate: number = currWords.reduce((acc, val) => acc + calcCorrectnessPercentage(val.answCor, val.trained), 0);
     return Math.round(totalRate / currWords.length);
   }
 

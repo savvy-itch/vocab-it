@@ -63,15 +63,7 @@ const PairsLesson: NextPageWithLayout = () => {
           setPressedBtns({ ...pressedBtns, translation: id });
         }
       } else if (pressedBtns?.word === id) {
-        // correct guess
-        if (soundOn) {
-          playSuccess();
-        }
-        const updatedPairs = new Set(hiddenPairs).add(id);
-        setHiddenPairs(updatedPairs);
-        registerAnswer(id, word, translation, word);
-        setPressedBtns({ word: null, translation: null });
-        checkCardUpdate(updatedPairs);
+        handleCorrectAnswer(id, word, translation);
       } else {
         // wrong guess
         if (soundOn) {
@@ -79,7 +71,7 @@ const PairsLesson: NextPageWithLayout = () => {
         }
         if (pressedBtns.word) {
           const w = lessonWords.find(w => w._id === pressedBtns.word);
-          w && registerAnswer(pressedBtns.word, w.word, w.translation, w.word);
+          w && registerAnswer(pressedBtns.word, w.word, w.translation, word);
         }
         setPressedBtns({ word: null, translation: null });
       }
@@ -96,15 +88,7 @@ const PairsLesson: NextPageWithLayout = () => {
           setPressedBtns({ ...pressedBtns, word: id });
         }
       } else if (pressedBtns?.translation === id) {
-        // correct guess
-        if (soundOn) {
-          playSuccess();
-        }
-        const updatedPairs = new Set(hiddenPairs).add(id);
-        setHiddenPairs(updatedPairs);
-        registerAnswer(id, word, translation, word);
-        setPressedBtns({ word: null, translation: null });
-        checkCardUpdate(updatedPairs);
+        handleCorrectAnswer(id, word, translation);
       } else {
         // wrong guess
         if (soundOn) {
@@ -112,26 +96,39 @@ const PairsLesson: NextPageWithLayout = () => {
         }
         if (pressedBtns.translation) {
           const w = lessonWords.find(w => w._id === pressedBtns.translation);
-          w && registerAnswer(pressedBtns.translation, w.word, w.translation, w.word);
+          w && registerAnswer(pressedBtns.translation, w.word, w.translation, word);
         }
         setPressedBtns({ word: null, translation: null });
       }
     }
   }
 
-  function registerAnswer(id: string, word: string, translation: string, userAnswer: string) {
+  function handleCorrectAnswer(id: string, word: string, translation: string) {
+    if (soundOn) {
+      playSuccess();
+    }
+    const updatedPairs = new Set(hiddenPairs).add(id);
+    setHiddenPairs(updatedPairs);
+    const newAnswers: Answer[] = registerAnswer(id, word, translation, word);
+    setPressedBtns({ word: null, translation: null });
+    checkCardUpdate(updatedPairs, newAnswers);
+  }
+
+  function registerAnswer(id: string, word: string, translation: string, userAnswer: string): Answer[] {
     const answer: Answer = {
       _id: id,
       word,
       translation,
       userAnswer
     };
-    setAllAnswers(prev => [...prev, answer]);
+    const newAnswers = [...allAnswers, answer];
+    setAllAnswers(newAnswers);
+    return newAnswers;
   }
 
-  function checkCardUpdate(updatedPairs: Set<string>) {
+  function checkCardUpdate(updatedPairs: Set<string>, newAnswers: Answer[]) {
     if ((curCardCount + 1) === trueRounds && updatedPairs.size === curCardSize) {
-      updateProgress(allAnswers);
+      updateProgress(newAnswers);
     } else if (updatedPairs.size === curCardSize && updatedPairs.size > 0) {
       // next card
       setCurCardCount(prev => prev + 1);
