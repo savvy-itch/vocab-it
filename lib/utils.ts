@@ -1,6 +1,6 @@
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { OldWordLocal, WordLocal } from "./types";
+import { WordLocal, WordLocalV0, WordLocalV1 } from "./types";
  
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -56,8 +56,8 @@ export function shuffleIndices(arr: number[]): number[] {
   return shuffledArr;
 }
 
-// calculates the number of correct answers for WordLocal schema v0
-export function oldCalcCorrectAnswers(word: OldWordLocal): number {
+// calculates the number of correct answers for schema v0
+export function oldCalcCorrectAnswers(word: WordLocalV0): number {
   const res = Math.round(word.trained * word.progress / 100);
   return res;
 }

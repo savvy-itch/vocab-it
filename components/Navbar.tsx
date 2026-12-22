@@ -37,7 +37,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="bg-secondary-bg-light dark:bg-secondary-bg-dark py-2 sm:py-5 absolute top-0 left-0 right-0 transition-colors">
+    <nav className="bg-secondary-bg-light dark:bg-secondary-bg-dark py-2 sm:py-4 absolute top-0 left-0 right-0 transition-colors">
       <div className="w-11/12 mobile:w-4/5 mx-auto flex justify-between items-center">
         <Link href={'/'} className="flex items-center" title="Vocab-It - a language learning app">
           <Image

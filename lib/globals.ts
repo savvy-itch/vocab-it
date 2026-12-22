@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 const INITIAL_AMOUNT: number = 3;
 const MAX_WORDS = 100;
 const SOUND_VOLUME = 0.25;
+const STREAK_THRESHOLD = 5;
 
 const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 23;
@@ -28,6 +29,7 @@ export {
   INITIAL_AMOUNT, 
   MAX_WORDS,
   SOUND_VOLUME,
+  STREAK_THRESHOLD,
   USERNAME_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   PWD_MAX_LENGTH,

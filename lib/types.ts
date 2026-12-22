@@ -48,10 +48,21 @@ export interface WordLocal {
   translation: string,
   answCor: number,
   trained: number,
+  streak: number,
   isGuessCorrect?: boolean
 }
 
-export interface OldWordLocal {
+export interface WordLocalV1 {
+  _id: string,
+  vocabId: string,
+  word: string,
+  translation: string,
+  answCor: number,
+  trained: number,
+  isGuessCorrect?: boolean
+}
+
+export interface WordLocalV0 {
   _id: string,
   vocabId: string,
   word: string,

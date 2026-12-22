@@ -14,7 +14,7 @@ Application for learning languages by creating custom vocabularies and completin
 - create/edit/delete vocabularies;
 - add/edit/delete words;
 - import words from a file (.csv & .txt);
-- 2 types of lessons.
+- 2 types of lessons - flash cards and find a pair.
 
 ## Installation
 To run the client side of the app, run:
@@ -33,8 +33,7 @@ npx npm-check-updates -u
 ```
 
 ## Possible features
-I plan to gradually add more features in the future.
+I plan to gradually add more features in the future, such as:
 - data export;
 - allow adding multiple translations;
 - graph stats;
-- achievements;
